@@ -1,0 +1,7 @@
+VIDHYUT V6 — PERFORMANCE PROFILE
+
+Target hardware: Windows 10, Intel Core 2 Duo, 4GB RAM.
+The inherited V4 performance profile automatically selects Lite Mode on <=2 logical CPUs or <=6 GiB RAM.
+V6 adds no local AI model and no new heavyweight runtime dependency. SQLite is part of Python's standard library.
+V6 dashboard refreshes system metrics every five seconds. Network checks use short timeouts.
+Gemini inference remains cloud-based and requires internet access.

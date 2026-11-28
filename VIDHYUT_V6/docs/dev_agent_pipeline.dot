@@ -1,0 +1,29 @@
+digraph DEV {
+  rankdir=TB; bgcolor="#06121a"; pad=0.4; nodesep=0.4; ranksep=0.5;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, color="#b388ff", fillcolor="#1c1233", fontcolor="#e8dcff", penwidth=1.4];
+  edge [color="#b388ff", fontcolor="#cdb8ff", fontname="Helvetica", fontsize=9, penwidth=1.2];
+  labelloc=t; fontcolor="#ffffff"; fontname="Helvetica-Bold"; fontsize=18;
+  label="DEV AGENT - how one change is performed (Calculator example)";
+
+  ask   [label="You: \"Vidhyut, interface mein calculator add karo\"", fillcolor="#123a4a", color="#3ce1f5"];
+  scan  [label="1. SCAN project\ndev_project_tree · dev_scan_project\n(syntax errors + common bugs, nothing is executed)"];
+  write [label="2. WRITE calculator module\n(any language) via dev_apply_changes"];
+  rules [label="SAFETY RULES (cannot be disabled)\nonly the workspace folder · no system files\nno API keys / passwords / .env · core files need approval", fillcolor="#3a1010", color="#ff6b6b"];
+  appr  [label="approval needed?\noverwrite existing code -> dialog\nnew files / verified error fix -> automatic", shape=diamond, fillcolor="#3a2f0a", color="#ffb800"];
+  bak   [label="3. BACKUP\ncopy of every touched file"];
+  save  [label="4. SAVE files (atomic write)"];
+  syn   [label="5. SYNTAX CHECK\npython / js / c / c++ / php / ruby / bash / go / java / json ..."];
+  tests [label="6. AUTOMATED TESTS\nunittest / pytest / node --test / go test / cargo test"];
+  git   [label="7. GIT commit (local only, never push)\nversion history", fillcolor="#0f3320", color="#19e68c"];
+  ok    [label="SUCCESS - changes saved\nUI shows the new calculator", fillcolor="#0f3320", color="#19e68c"];
+  rb    [label="ROLLBACK\nold code restored from backup\nnew files removed", fillcolor="#3a1010", color="#ff6b6b"];
+  fix   [label="AUTO-FIX LOOP (no asking)\nerror found -> AI fixes -> backup -> test\nmax 3 tries, then reports to you", fillcolor="#3a2f0a", color="#ffb800"];
+  denied [label="you press Deny\nnothing changes", fillcolor="#3a1010", color="#ff6b6b"];
+
+  ask -> scan -> write -> rules -> appr;
+  appr -> bak [label="allowed"]; appr -> denied [label="denied"];
+  bak -> save -> syn;
+  syn -> tests [label="ok"]; syn -> rb [label="error"];
+  tests -> git [label="pass"]; tests -> rb [label="fail (was passing before)"];
+  git -> ok; rb -> fix [label="error text"]; fix -> write [label="retry", style=dashed];
+}

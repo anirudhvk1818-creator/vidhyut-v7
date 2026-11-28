@@ -1,0 +1,26 @@
+VIDHYUT V2.6.8 — RELEASE & EMAIL-LINK VERIFICATION CERTIFICATE
+Issued: 28 November 2026
+Artifact: Vidhyut_V2_6_8_Clean.zip
+
+VERIFICATION RESULTS
+[PASS] ZIP integrity: final archive test completed with no corrupt entries.
+[PASS] Python syntax: 62 Python files parsed; 0 syntax errors.
+[PASS] Python compile: compileall completed successfully.
+[PASS] Email URL normalization: 8 regression tests passed, including the reported GitHub Markdown link containing literal \\n sequences and real line breaks.
+[PASS] Descriptive Markdown links: converted to readable plain-text label plus normalized HTTP(S) URL.
+[PASS] Malformed non-web Markdown destinations: rejected before send.
+[PASS] Gmail and Outlook send paths: sanitize before approval and re-validate after approval edits.
+[PASS] Clean release packager: excludes __pycache__, .pyc, virtual environments, build outputs, logs and common local credential files; generated ZIP is re-verified.
+[PASS] Assistant instructions: added explicit rules to preserve URLs and keep explanatory prose outside link destinations.
+
+LIMITATIONS
+- This is source-level and isolated-test verification, not a formal penetration test or a guarantee of zero vulnerabilities.
+- No live Gmail or Outlook message was sent during testing. Provider integration, account authorization and recipient-side link rendering require acceptance testing with the user's own accounts.
+- The existing V2.6.6 Windows DPAPI and full PyQt6 GUI limitations still apply; test on the target Windows PC.
+- Link sanitation extracts the first valid HTTP(S) URL token from malformed link destinations; it does not invent missing URL characters or independently certify that a remote page exists.
+
+CONCLUSION
+The clean-release packaging helper and reported newline-in-link failure are covered by checks and regression tests and the outgoing Gmail/Outlook paths now sanitize link bodies before and after approval. The build is ready for controlled acceptance testing, not certified vulnerability-free.
+
+Signed,
+VIDHYUT QA — Automated Source & Isolated-Test Review

@@ -1,0 +1,29 @@
+digraph VIDHYUT {
+  rankdir=TB; bgcolor="#06121a"; pad=0.4; nodesep=0.45; ranksep=0.6;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, color="#3ce1f5", fillcolor="#0b2530", fontcolor="#cdeff6", penwidth=1.4];
+  edge [color="#3ce1f5", fontcolor="#7fc4d6", fontname="Helvetica", fontsize=9, penwidth=1.2];
+  labelloc=t; fontcolor="#ffffff"; fontname="Helvetica-Bold"; fontsize=18;
+  label="VIDHYUT - how it works (request flow)";
+
+  user [label="YOU\ntype  /  speak (mic)  /  chips", fillcolor="#123a4a"];
+  ui   [label="UI  (PyQt6)\nmain_window · command_box · voice_input\nHUD tabs: CONSOLE · LIVE HUB · SPORTS · TIME CORE\nACCOUNTS · MEMORY · SETTINGS · IMAGE STUDIO · DEV AGENT"];
+  quick [label="quick_commands\ninstant local commands\n(open folder, volume ...)", fillcolor="#0f3320", color="#19e68c"];
+  worker [label="worker thread\n(GUI never freezes)"];
+  engine [label="gemini_engine\nsystem prompt + memory + persona\nGemini decides which TOOLS to call", fillcolor="#3a2f0a", color="#ffb800"];
+  registry [label="tools/registry.py\n~100 tools exposed to Gemini"];
+  tooling [label="core/tooling\nsafe / safe_once\n(errors -> text, no double-send)"];
+  approvals [label="APPROVAL GATE\napproval_dialog: Approve / Edit / Deny\n(emails, deletes, uploads, installs ...)", fillcolor="#3a1010", color="#ff6b6b"];
+  services [label="services/\ngmail · outlook · drive · calendar · youtube · instagram\nbrowser (Playwright) · pc · wifi · volume · github\nscores · video · image · docs (PDF/Word/Excel/PPT)"];
+  dev [label="DEV AGENT  (core/dev_agent)\nany language: scan · write · fix · test · rollback", fillcolor="#2a1a45", color="#b388ff"];
+  data [label="local data\n%APPDATA%/VIDHYUT\nsettings · memory · tokens (keyring)\nlogs · dev_backups", fillcolor="#1a1a1a", color="#888888"];
+  reply [label="reply\nHinglish text  +  TTS voice (edge-tts)", fillcolor="#123a4a"];
+
+  user -> ui; ui -> quick [label="matches?"]; quick -> reply [label="yes: instant"];
+  ui -> worker [label="no"]; worker -> engine; engine -> registry [label="function call"];
+  registry -> tooling; tooling -> approvals [label="risky action"];
+  approvals -> services [label="approved"]; tooling -> services [label="safe / read-only"];
+  tooling -> dev [label="coding request"];
+  services -> engine [label="result", style=dashed]; dev -> engine [label="result", style=dashed];
+  engine -> data [dir=both, style=dotted, label="memory"];
+  engine -> reply [label="final answer"]; reply -> ui; ui -> user;
+}
